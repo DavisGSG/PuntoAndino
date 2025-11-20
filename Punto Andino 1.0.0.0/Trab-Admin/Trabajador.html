@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Trabajador - Control de Mesas</title>
+    <link rel="stylesheet" href="Trab/styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/material_yellow.css">
+    <link rel="stylesheet" href="Trab/styles-ux.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://npmcdn.com/flatpickr/dist/l10n/es.js"></script>
+</head>
+<body>
+    <h1>Panel de Mesas</h1>
+    <section id="mesas-panel" style="max-width:1100px;margin:32px auto 0 auto;padding:32px 24px 24px 24px;background:#f7f8fc;border-radius:22px;box-shadow:0 4px 24px rgba(0,0,0,0.07);">
+        <div id="controls-row" style="display: flex; align-items: center; gap: 18px; margin-bottom: 18px; justify-content: space-between;">
+            <div style="display:flex; align-items:center; gap:12px;">
+                <input type="text" id="calendario-trabajador" placeholder="Selecciona una fecha..." style="padding: 8px 12px; border: 2px solid #e6c200; border-radius: 6px; font-size: 14px; color: #7a5a00;">
+                <button id="btn-hoy" style="display:none; padding: 8px 16px; background: #e6c200; color: #7a5a00; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">Redirigir al día actual</button>
+            </div>
+            <div>
+                <button id="btn-ver-mesas" style="padding:8px 12px; background: linear-gradient(90deg, #f7d97a, #e6c200); border:none; border-radius:8px; font-weight:700; cursor:pointer; color:#4b3500;">Ver Mesas</button>
+            </div>
+        </div>
+    <div class="tabla-contenedor">
+        <table id="tabla-mesas">
+            <thead>
+                <tr>
+                    <th>DNI</th>
+                    <th>Apellido</th>
+                    <th>Nombre</th>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Mesa</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Filas de mesas -->
+            </tbody>
+    </table>
+    </div>
+        <!-- Panel detalle (oculto por defecto) -->
+    <div id="detalle-reserva" class="oculto" aria-hidden="true"></div>
+    <!-- Panel ver mesas (oculto por defecto) -->
+    <div id="mesas-estado" class="oculto" aria-hidden="true"></div>
+    </section>
+    <div id="notificacion" class="oculto"></div>
+    <script src="Trab/main-new.js"></script>
+</body>
+</html>

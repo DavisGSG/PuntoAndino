@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Panel Trabajador</title>
+	<link rel="stylesheet" href="styles.css">
+	<style>
+		body {
+			min-height: 100vh;
+			margin: 0;
+			font-family: 'Segoe UI', 'Montserrat', Arial, sans-serif;
+			background-image: url('../images/FONDO_LOGIN_SELECTOR.jpg');
+			background-size: cover;
+			background-repeat: no-repeat;
+			background-position: center center;
+			min-height: 100vh;
+		}
+		/* Fondo blur eliminado para mostrar la imagen de fondo */
+		.trabajador-panel {
+			max-width: 420px;
+			margin: 60px auto;
+			background: rgba(255,255,255,0.08);
+			border-radius: 22px;
+			box-shadow: 0 12px 40px rgba(0,0,0,0.32);
+			padding: 48px 36px 36px 36px;
+			position: relative;
+			z-index: 1;
+			backdrop-filter: blur(2px);
+		}
+		/* El resto de los estilos igual que cliente-panel */
+		.btn-retorno {
+			position: absolute;
+			top: 18px;
+			left: 24px;
+			display: flex;
+			align-items: center;
+			text-decoration: none;
+			background: none;
+			border: none;
+			outline: none;
+			cursor: pointer;
+			z-index: 2;
+		}
+		.btn-retorno:hover span {
+			text-decoration: underline;
+		}
+		.panel-tabs {
+			display: flex;
+			justify-content: center;
+			margin-bottom: 38px;
+			gap: 8px;
+		}
+		.panel-tab {
+			flex: 1;
+			padding: 14px 0;
+			background: none;
+			border: none;
+			color: #eaeaea;
+			font-size: 1.15rem;
+			font-weight: 700;
+			cursor: pointer;
+			border-bottom: 3px solid transparent;
+			transition: border-color 0.2s, color 0.2s;
+			letter-spacing: 0.5px;
+		}
+		.panel-tab.active {
+			border-bottom: 3px solid #2196f3;
+			color: #2196f3;
+		}
+		.panel-content {
+			display: none;
+		}
+		.panel-content.active {
+			display: block;
+		}
+		.form-group {
+			margin-bottom: 22px;
+			position: relative;
+		}
+		.form-group label {
+			display: block;
+			color: #eaeaea;
+			font-size: 1.05rem;
+			margin-bottom: 7px;
+			font-weight: 500;
+		}
+		.form-group input[type="text"],
+		.form-group input[type="email"],
+		.form-group input[type="password"] {
+			width: 100%;
+			box-sizing: border-box;
+			padding: 12px 40px 12px 12px;
+			border-radius: 9px;
+			border: 1.5px solid #444;
+			font-size: 1.08rem;
+			background: #232526cc;
+			color: #fff;
+			transition: border-color 0.2s;
+		}
+		.form-group input:focus {
+			border-color: #2196f3;
+			outline: none;
+		}
+		.toggle-password {
+			position: absolute;
+			right: 12px;
+			top: 50%;
+			transform: translateY(-50%);
+			display: flex;
+			align-items: center;
+			background: none;
+			border: none;
+			cursor: pointer;
+			padding: 0;
+		}
+		.toggle-password svg {
+			width: 24px;
+			height: 24px;
+			color: #2196f3;
+		}
+		.form-actions {
+			margin-top: 28px;
+			display: flex;
+			flex-direction: column;
+			gap: 12px;
+		}
+		.btn {
+			padding: 14px;
+			border-radius: 9px;
+			border: none;
+			font-size: 1.13rem;
+			font-weight: 700;
+			cursor: pointer;
+			background: linear-gradient(90deg, #2196f3 0%, #1565c0 100%);
+			color: #fff;
+			box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+			transition: background 0.2s, box-shadow 0.2s;
+		}
+		.btn:hover {
+			background: linear-gradient(90deg, #1565c0 0%, #2196f3 100%);
+			box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+		}
+		.forgot-link, .terms-link {
+			color: #2196f3;
+			font-size: 1rem;
+			text-decoration: none;
+			margin-top: 4px;
+			transition: color 0.2s;
+		}
+		.forgot-link:hover, .terms-link:hover {
+			color: #1565c0;
+		}
+		.terms {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			margin-bottom: 10px;
+		}
+		@media (max-width: 700px) {
+			.trabajador-panel {
+				max-width: 98vw;
+				padding: 18px 5vw;
+			}
+			.panel-tabs {
+				flex-direction: column;
+				gap: 10px;
+			}
+		}
+		@media (max-width: 500px) {
+			.trabajador-panel {
+				padding: 12px 2vw;
+			}
+			.form-group input {
+				font-size: 1rem;
+			}
+		}
+	</style>
+</head>
+<body>
+	<!-- Fondo blur eliminado para mostrar la imagen de fondo -->
+	<div class="trabajador-panel">
+		<a href="index.html" class="btn-retorno" title="Regresar al inicio">
+			<svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle;">
+				<path d="M18 6L10 14L18 22" stroke="#2196f3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+			</svg>
+			<span style="color:#2196f3; font-weight:600; font-size:1rem; margin-left:6px; vertical-align:middle;">Regresar</span>
+		</a>
+		<div class="panel-tabs">
+			<button class="panel-tab active" id="tab-login">Iniciar Sesión</button>
+		</div>
+		<div class="panel-content active" id="panel-login">
+			<form id="login-form">
+				<div class="form-group">
+					<label for="login-email">Correo electrónico</label>
+					<input type="email" id="login-email" required>
+				</div>
+				<div class="form-group">
+					<label for="login-password">Contraseña</label>
+					<input type="password" id="login-password" required>
+					<button type="button" class="toggle-password" data-target="login-password" tabindex="-1">
+						<svg class="eye-open" viewBox="0 0 24 24" fill="none"><path d="M1 12C3.5 7 8 4 12 4C16 4 20.5 7 23 12C20.5 17 16 20 12 20C8 20 3.5 17 1 12Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/></svg>
+						<svg class="eye-closed" viewBox="0 0 24 24" fill="none" style="display:none;"><path d="M1 12C3.5 7 8 4 12 4C16 4 20.5 7 23 12C20.5 17 16 20 12 20C8 20 3.5 17 1 12Z" stroke="currentColor" stroke-width="2"/><path d="M4 4L20 20" stroke="currentColor" stroke-width="2"/></svg>
+					</button>
+				</div>
+				<div class="form-actions">
+					<button type="submit" class="btn">Iniciar sesión</button>
+					<a href="#" class="forgot-link">¿Olvidaste tu contraseña?</a>
+				</div>
+				<div id="login-error" aria-live="polite" style="color:#ff0000; margin-top:8px; font-weight:700; display:none;"></div>
+			</form>
+		</div>
+		<!-- Panel de registro eliminado para trabajador -->
+	</div>
+	<script>
+		// Solo panel de login para trabajador
+
+		// Mostrar/ocultar contraseña con siluetas de ojo
+		document.querySelectorAll('.toggle-password').forEach(btn => {
+			btn.addEventListener('click', function() {
+				const inputId = btn.getAttribute('data-target');
+				const input = document.getElementById(inputId);
+				const eyeOpen = btn.querySelector('.eye-open');
+				const eyeClosed = btn.querySelector('.eye-closed');
+				if (input.type === 'password') {
+					input.type = 'text';
+					eyeOpen.style.display = 'none';
+					eyeClosed.style.display = 'inline';
+				} else {
+					input.type = 'password';
+					eyeOpen.style.display = 'inline';
+					eyeClosed.style.display = 'none';
+				}
+			});
+		});
+
+		// Manejo de cuentas y login para trabajador
+		(function(){
+			const DEFAULT_USERS = [
+				{ email: 'davisgsg@puntoandino.com', password: 'davisgsgpuntoandino' },
+				{ email: 'marjoretlp@puntoandino.com', password: 'marjoretlppuntoandino' }
+			];
+
+			function loadUsers(){
+				try { return JSON.parse(localStorage.getItem('users_punto_andino') || '[]'); }
+				catch { return []; }
+			}
+			function saveUsers(u){ localStorage.setItem('users_punto_andino', JSON.stringify(u)); }
+
+			// Asegurar cuentas por defecto sin sobrescribir otras
+			const users = loadUsers();
+			let changed = false;
+			DEFAULT_USERS.forEach(def => {
+				if (!users.find(x => x.email === def.email)) { users.push(def); changed = true; }
+			});
+			if (changed) saveUsers(users);
+
+			const form = document.getElementById('login-form');
+			const err = document.getElementById('login-error');
+			if (form){
+				form.addEventListener('submit', function(e){
+					e.preventDefault();
+					const email = document.getElementById('login-email').value.trim();
+					const pass = document.getElementById('login-password').value;
+					const all = loadUsers();
+					const user = all.find(u=>u.email.toLowerCase()===email.toLowerCase());
+					if (!user){
+						err.style.display = 'block'; err.textContent = 'Usuario no identificado';
+						return;
+					}
+					if (user.password !== pass){
+						err.style.display = 'block'; err.textContent = 'Contraseña incorrecta';
+						return;
+					}
+					// Login correcto: guardar sesión y redirigir al panel de trabajador en Trab-Admin
+					localStorage.setItem('auth_user', JSON.stringify({ email: user.email, loggedAt: Date.now() }));
+					window.location.href = '../Trab-Admin/Trabajador.html';
+				});
+			}
+		})();
+	</script>
+</body>
+</html>

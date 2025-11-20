@@ -1,0 +1,319 @@
+/* Estilos UX: contenedor de tabla, Flatpickr, botones y paleta */
+:root{
+    /* Palette centralizada */
+    --bg: #fbfaf7;
+    --surface: #ffffff;
+    --accent-1: #f3e5ab; /* claro */
+    --accent-2: #e6c200; /* principal */
+    --accent-strong: #c49100;
+    --accent-3: #7a5a00; /* oscuro */
+    --bg-card: #fbfaf6;
+    --muted: #6b6b6b;
+    --text: #1f2937;
+    --card-radius: 12px;
+    --shadow-soft: 0 8px 24px rgba(20,20,20,0.06);
+}
+
+/* Clase utilitaria para ocultar elementos */
+.oculto { display: none; }
+
+/* Contenedor principal de mesas */
+#mesas-panel {
+    max-width: 1100px;
+    margin: 32px auto 0 auto;
+    padding: 24px;
+    /* Degradado más prominente pero sutil */
+    background: linear-gradient(180deg, #fff8e1 0%, #fffefc 60%);
+    border-radius: 22px;
+    box-shadow: 0 12px 40px rgba(21,21,21,0.08);
+    overflow: visible;
+    border: 1px solid rgba(230,194,0,0.08);
+}
+
+/* Controles (calendario + botón Hoy) fijados en la parte superior del panel */
+#controls-row {
+    position: sticky;
+    top: 16px; /* espacio desde el top del panel */
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 8px;
+    /* fondo sutil para que no se superponga mal cuando el calendario esté encima */
+    background: linear-gradient(180deg, rgba(255,255,255,0.0), rgba(255,255,255,0.0));
+}
+
+/* Ocultar controles sin causar reflujo: transición suave */
+.controls-hidden {
+    opacity: 0;
+    transform: translateY(-6px);
+    pointer-events: none;
+    transition: opacity 180ms ease, transform 180ms ease;
+}
+
+/* Contenedor que envuelve la tabla para controlar tamaño flexible */
+.tabla-contenedor {
+    width: 100%;
+    margin-top: 14px;
+    padding: 12px;
+    background: var(--surface);
+    border-radius: var(--card-radius);
+    border: 1px solid rgba(16,24,40,0.04);
+    box-shadow: var(--shadow-soft);
+    display: block;
+    /* Ajuste dinámico: mínimo alto para que no se encoja demasiado */
+    min-height: 180px;
+    /* Permitimos que crezca con el contenido, pero limitar altura máxima para mantener layout */
+    max-height: 70vh;
+    /* Mostrar scroll solo si la tabla excede la altura máxima */
+    overflow: auto;
+}
+
+/* Estilos de la tabla para que ocupe correctamente el contenedor */
+/* Forzar layout fijo para evitar scroll horizontal y columnas saltando */
+#tabla-mesas {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed; /* Fija columnas y evita cambios bruscos */
+}
+
+/* Definir anchos relativos de columnas para evitar overflow horizontal */
+#tabla-mesas th:nth-child(1), #tabla-mesas td:nth-child(1) { width: 6%; }
+#tabla-mesas th:nth-child(2), #tabla-mesas td:nth-child(2) { width: 8%; }
+#tabla-mesas th:nth-child(3), #tabla-mesas td:nth-child(3) { width: 8%; }
+#tabla-mesas th:nth-child(4), #tabla-mesas td:nth-child(4) { width: 18%; }
+#tabla-mesas th:nth-child(5), #tabla-mesas td:nth-child(5) { width: 8%; }
+#tabla-mesas th:nth-child(6), #tabla-mesas td:nth-child(6) { width: 8%; }
+#tabla-mesas th:nth-child(7), #tabla-mesas td:nth-child(7) { width: 8%; }
+#tabla-mesas th:nth-child(8), #tabla-mesas td:nth-child(8) { width: 10%; }
+#tabla-mesas th:nth-child(9), #tabla-mesas td:nth-child(9) { width: 6%; }
+#tabla-mesas th:nth-child(10), #tabla-mesas td:nth-child(10) { width: 8%; }
+#tabla-mesas th:nth-child(11), #tabla-mesas td:nth-child(11) { width: 6%; }
+#tabla-mesas th:nth-child(12), #tabla-mesas td:nth-child(12) { width: 6%; }
+#tabla-mesas th:nth-child(13), #tabla-mesas td:nth-child(13) { width: 6%; }
+#tabla-mesas th:nth-child(14), #tabla-mesas td:nth-child(14) { width: 7%; }
+
+/* Botón ver detalles */
+.btn-detalle {
+    background: linear-gradient(90deg, var(--accent-2), var(--accent-strong));
+    border: none;
+    color: #2b1f00;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(198,150,0,0.12);
+    transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+}
+.btn-detalle:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(198,150,0,0.14); }
+.btn-detalle[disabled]{ opacity: .55; transform: none; cursor: not-allowed; box-shadow:none; }
+
+/* Panel detalle */
+#detalle-reserva {
+    margin-top: 12px;
+}
+.detalle-card {
+    background: var(--surface);
+    border: 1px solid rgba(16,24,40,0.04);
+    border-radius: var(--card-radius);
+    padding: 18px;
+    box-shadow: var(--shadow-soft);
+    transform: translateY(8px);
+    opacity: 0;
+    transition: transform 220ms cubic-bezier(.2,.9,.3,1), opacity 220ms ease;
+}
+.detalle-card h3 { margin-top: 6px; color: #7a5a00; }
+.volver-btn {
+    background: transparent;
+    border: none;
+    color: #7a5a00;
+    font-weight: 700;
+    margin-bottom: 8px;
+    cursor: pointer;
+}
+.detalle-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 18px;
+    margin-top: 12px;
+}
+
+/* Estilos para filas de detalle (label / value) */
+.detalle-row {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 12px 20px;
+    align-items: center;
+    padding: 8px 10px;
+    border-radius: 8px;
+}
+.detalle-row:nth-child(odd) { background: linear-gradient(90deg, rgba(250,250,250,0.6), rgba(255,255,255,0.6)); }
+.detalle-label { color: var(--muted); font-weight:700; font-size:0.95rem; }
+.detalle-value { color: var(--text); font-weight:600; }
+.detalle-footer { margin-top: 8px; border-top: 1px dashed rgba(0,0,0,0.04); padding-top: 12px; }
+
+/* Botón regresar en detalle */
+.volver-btn { background: transparent; border: none; color: var(--accent-3); font-weight:800; cursor:pointer; padding:6px 8px; border-radius:8px; }
+.volver-btn:hover { background: rgba(230,194,0,0.06); }
+
+/* Contenedor de detalle: estado oculto y animación */
+#detalle-reserva { 
+    transition: opacity 240ms ease;
+}
+.detalle-active .detalle-card {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+@media (max-width: 720px) {
+    .detalle-grid { grid-template-columns: 1fr; }
+}
+
+/* Vista de mesas: tarjetas */
+#mesas-estado .detalle-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+@media (max-width: 900px) {
+    #mesas-estado .detalle-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 520px) {
+    #mesas-estado .detalle-grid { grid-template-columns: 1fr; }
+}
+
+/* Timeline de mesas */
+.mesas-timeline { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+.mesa-row { display: flex; gap: 12px; align-items: center; }
+.mesa-info { min-width: 160px; }
+.mesa-info .muted { color: var(--muted); font-size: 0.95em; }
+.mesa-slots { display: grid; grid-template-columns: repeat(10, 1fr); gap: 10px; flex: 1; }
+.slot { padding: 10px 8px; border-radius: 8px; text-align: center; font-weight:700; font-size:0.92em; min-height:40px; display:flex; align-items:center; justify-content:center; }
+.slot.free { background: #f6f7fb; color: #5a5f6a; }
+.slot.reserved { background: linear-gradient(90deg,#fff3d1,#ffe8b3); color: #7a5a00; }
+.slot.occupied { background: linear-gradient(90deg,#ffd6c7,#ffb3a1); color: #6a2b0b; }
+.slot.now { box-shadow: 0 6px 16px rgba(0,0,0,0.08); outline: 2px solid rgba(230,194,0,0.18); }
+
+/* Header del timeline refinado */
+.mesas-header { display:flex; gap:12px; align-items:center; margin-top:8px; font-weight:800; color:var(--accent-3); padding:8px 12px; background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.3)); border-radius:10px; border:1px solid rgba(0,0,0,0.03); }
+.mesa-info-header { min-width:160px; }
+.horas-row { display:grid; grid-template-columns: repeat(10, 1fr); gap:10px; flex:1; }
+.hora-label { text-align:center; padding:8px 6px; color:var(--muted); font-size:0.95em; }
+.mesa-actions-header { width:120px; text-align:center; }
+.mesa-actions { width:120px; display:flex; justify-content:center; }
+
+/* Header del timeline: alinear 'Mesa', horas y 'Acción' en una sola fila */
+.mesas-header {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 8px;
+    font-weight: 800;
+    color: var(--accent-3);
+}
+.mesa-info-header { min-width: 140px; }
+.horas-row { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; flex: 1; }
+.hora-label { text-align: center; padding: 8px 6px; color: var(--muted); font-size: 0.95em; }
+.mesa-actions-header { width: 120px; text-align: center; }
+
+/* Acción column alignment */
+.mesa-actions { width: 120px; display:flex; justify-content:center; }
+.mesa-actions .btn-detalle { padding:6px 10px; }
+
+@media (max-width:720px){ .mesa-slots { grid-template-columns: repeat(6, 1fr); } }
+
+#tabla-mesas thead th {
+    padding: 10px 8px;
+    text-align: left;
+    background: linear-gradient(90deg, rgba(230,194,0,0.12), rgba(230,194,0,0.06));
+    color: var(--accent-3);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    position: sticky;
+    top: 0; /* Mantener cabecera visible cuando se hace scroll dentro del contenedor */
+    z-index: 2;
+}
+
+#tabla-mesas tbody td {
+    padding: 10px 8px;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+    vertical-align: middle;
+    white-space: nowrap; /* evita que textos se quiebren en varias líneas */
+}
+
+/* Permitir que celdas con textos largos se recorten con puntos suspensivos para evitar overflow */
+.ellipsis {
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Formularios: estilo consistente */
+.form-group { display:flex; flex-direction:column; gap:6px; }
+.form-group label { font-weight:600; color:var(--muted); font-size:0.95rem; }
+.form-group input { padding:12px; border-radius:10px; border:1px solid rgba(16,24,40,0.06); background:#fff; color:var(--text); }
+
+/* Focus accesible */
+:focus { outline: 3px solid rgba(230,194,0,0.18); outline-offset: 2px; border-radius:8px; }
+
+/* Flatpickr personalizado */
+.flatpickr-input {
+    padding: 8px 12px !important;
+    border-radius: 8px !important;
+    border: 2px solid var(--accent-2) !important;
+    color: var(--accent-3) !important;
+    background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(243,229,171,0.06));
+    font-weight: 700;
+    /* Icono de calendario en la derecha */
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='%237a5a00' viewBox='0 0 24 24'><path d='M7 10h5v5H7z' opacity='0.0'/><path d='M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM5 20V9h14v11H5z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    padding-right: 36px !important;
+}
+
+/* Estilos para el calendario emergente */
+.flatpickr-calendar {
+    border: 0;
+    box-shadow: 0 14px 40px rgba(30,30,30,0.14);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.flatpickr-weekdays { background: linear-gradient(90deg, var(--accent-1), rgba(230,194,0,0.18)); }
+.flatpickr-day.today { background: var(--accent-2); color: #fff; border-radius:6px; box-shadow: 0 6px 14px rgba(230,194,0,0.18); }
+.flatpickr-day.selected { background: linear-gradient(180deg,var(--accent-2),#e1b400); color:white; }
+
+/* Botón "Hoy" */
+/* Botón "Hoy" con degradado y más prominente */
+#btn-hoy {
+    padding: 8px 14px;
+    background: linear-gradient(90deg, var(--accent-2), #f3e59a);
+    border: none;
+    color: #4b3500;
+    border-radius: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+    box-shadow: 0 8px 24px rgba(230,194,0,0.12);
+}
+#btn-hoy:hover { transform: translateY(-2px); opacity: 0.98; }
+
+/* Encabezado con degradado sutil */
+body > h1 {
+    text-align: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin-top: 22px;
+    background: linear-gradient(90deg, rgba(230,194,0,1), rgba(243,229,171,0.9));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+    .ellipsis { max-width: 96px; }
+    #mesas-panel { padding: 16px; }
+    .tablas-contenedor { padding: 10px; }
+}

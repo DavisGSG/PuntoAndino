@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Libro de Reclamaciones</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="main.js" defer></script>
+</head>
+<body>
+    <div class="libro-container">
+        <h1>Libro de Reclamaciones</h1>
+        <p>En cumplimiento de la Ley N° 29571, ponemos a su disposición nuestro Libro de Reclamaciones virtual.</p>
+        <form class="libro-form">
+            <fieldset>
+                <legend>Datos del Consumidor</legend>
+                <label>Tipo de documento*
+                    <select name="tipo_documento" id="tipo_documento" required>
+                        <option value="dni">DNI</option>
+                        <option value="ce">Carné de Extranjería</option>
+                        <option value="pasaporte">Pasaporte</option>
+                    </select>
+                </label>
+                <label>Número de documento*
+                    <input type="text" name="numero_documento" id="numero_documento" required maxlength="8" minlength="8" pattern="\d{8}" inputmode="numeric" placeholder="Ej: 12345678">
+                </label>
+                <div class="nombre-grupo">
+                    <label>Primer Nombre*
+                        <input type="text" name="primer_nombre" required autocomplete="given-name">
+                    </label>
+                    <label>Segundo Nombre (opcional)
+                        <input type="text" name="segundo_nombre" autocomplete="additional-name">
+                    </label>
+                    <label>Apellido Paterno*
+                        <input type="text" name="apellido_paterno" required autocomplete="family-name">
+                    </label>
+                    <label>Apellido Materno*
+                        <input type="text" name="apellido_materno" required autocomplete="family-name">
+                    </label>
+                </div>
+                <label>Correo electrónico*
+                    <input type="email" name="email" required placeholder="Ej: usuario@email.com" autocomplete="email">
+                </label>
+                <label>Teléfono*
+                    <div class="telefono-grupo">
+                        <span class="prefijo-telefono">+51</span>
+                        <input type="tel" name="telefono" required pattern="[0-9]{9}" maxlength="9" minlength="9" inputmode="numeric" placeholder="987654321" autocomplete="tel">
+                    </div>
+                </label>
+                <label>Dirección de domicilio*
+                    <input type="text" name="direccion" required placeholder="Ej: Av. Principal 123">
+                </label>
+                <div class="ubicacion-grupo">
+                    <label>Distrito*
+                        <input type="text" name="distrito" required placeholder="Ej: Miraflores">
+                    </label>
+                    <label>Región*
+                        <input type="text" name="region" required placeholder="Ej: Lima">
+                    </label>
+                </div>
+            </fieldset>
+            <fieldset>
+                <legend>Detalle del Reclamo</legend>
+                <label>Tipo
+                    <select name="tipo" required>
+                        <option value="reclamo">Reclamo</option>
+                        <option value="queja">Queja</option>
+                    </select>
+                </label>
+                <label>Área o servicio involucrado*
+                    <select name="area" required>
+                        <option value="">Seleccione una opción</option>
+                        <option value="atencion">Atención</option>
+                        <option value="comida">Comida</option>
+                        <option value="ambiente">Ambiente</option>
+                        <option value="reserva">Reserva</option>
+                    </select>
+                </label>
+                <label>Descripción
+                    <textarea name="descripcion" rows="4" required></textarea>
+                </label>
+            </fieldset>
+            <div class="consentimiento-grupo">
+                <label class="consentimiento">
+                    <input type="checkbox" name="acepta_terminos" required>
+                    Acepto los <a href="#" target="_blank">términos y condiciones</a> del restaurante.
+                </label>
+                <label class="consentimiento">
+                    <input type="checkbox" name="acepta_datos" required>
+                    Autorizo el uso de mis datos personales según la Ley de Protección de Datos Personales.
+                </label>
+            </div>
+            </fieldset>
+            <button type="submit" class="btn-enviar">Enviar Reclamo</button>
+        </form>
+        <div class="libro-info">
+            <p><strong>Nota:</strong> La formulación del reclamo no impide acudir a otras vías de solución de controversias ni es requisito previo para interponer una denuncia ante el INDECOPI.</p>
+        </div>
+    </div>
+</body>
+</html>

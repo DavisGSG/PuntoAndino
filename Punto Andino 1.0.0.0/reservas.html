@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Punto Andino – Reservas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="reservas/styles.css">
+    <script src="reservas/main.js" defer></script>
+</head>
+<body>
+    <div class="hero-bg-wrapper">
+    <header class="header-bar navbar-fixed">
+        <div class="header-inner">
+            <h1 class="resto-title">Punto Andino</h1>
+            <nav class="main-nav">
+                <ul class="nav-menu">
+                        <li class="nav-item"><a href="inicio.html" class="nav-link">Inicio</a></li>
+                    <li class="nav-item"><a href="menu.html" class="nav-link">Menú</a></li>
+                    <li class="nav-item"><a href="reservas.html" class="nav-link active">Reservas</a></li>
+                    <li class="nav-item"><a href="eventos reemplazo.html" class="nav-link">Eventos</a></li>
+                    <li class="nav-item"><a href="contacto.html" class="nav-link">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+      <button id="btn-cancelar-reserva" style="position:fixed;top:18px;right:18px;z-index:1001;padding:10px 18px;background:#fffbe7;border:1.5px solid #e6c200;border-radius:8px;color:#7a5a00;font-weight:600;cursor:pointer;">Cancelar reserva</button>
+        <section class="main-section active menu-bg-section">
+            <section id="inicio" class="main-section active">
+            <div class="hero-inicio">
+                <div class="hero-overlay">
+                    <h1 class="hero-title"><span class="hero-title-main">APARTA UNA MESA</span><br><span class="hero-title-main">CON NOSOTROS</span></h1>
+                    <div class="hero-subtitle-bar">
+                        <span class="hero-line"></span>
+                        <span class="hero-subtitle">DESCUBRE LA AUTÉNTICA EXPERIENCIA ANDINA EN CADA PLATO</span>
+                        <span class="hero-line"></span>
+                    </div>
+                </div>
+            </div>
+                        <!-- Aviso de reglas de reserva -->
+                        <div class="aviso-regla-reserva" style="max-width: 480px; margin: 0 auto 18px auto; background: #fffbe7; border: 1.5px solid #e6c200; border-radius: 10px; padding: 14px 18px; color: #7a5a00; font-size: 1.08rem; font-weight: 500; box-shadow: 0 2px 8px rgba(0,0,0,0.04); text-align: center; position: relative; z-index: 2;">
+                          <span style="display: inline-block; vertical-align: middle; margin-right: 8px; font-size: 1.3em;">&#9888;&#65039;</span>
+                          <span>Las mesas deben ser reservadas con <b>un mínimo de 2 días de anticipación</b>. No se permiten reservas para hoy ni para mañana.</span>
+                        </div>
+                        <!-- Sección de mapeo de mesas para reservas -->
+                        <div class="mapeo-reservas-bg">
+                            <div class="mapeo-reservas-contenedor">
+                                                <img src="images/mapeo-reservas.jpg" alt="Mapa de mesas para reservas" class="mapeo-reservas-img">
+                                                <!-- Puntos interactivos de las mesas -->
+                                                <div class="mesas-interactivas">
+                                                      <!-- Zona VIP (4 mesas redondas) -->
+                                                      <div class="mesa mesa-vip1" style="top: 35.3%; left: 14.7%;"></div>
+                                                      <div class="mesa mesa-vip2" style="top: 35.3%; left: 34.9%;"></div>
+                                                      <div class="mesa mesa-vip3" style="top: 49.2%; left: 17.38%;"></div>
+                                                      <div class="mesa mesa-vip4" style="top: 49.2%; left: 33.4%;"></div>
+                                                      <!-- Zona Normal (12 mesas cuadradas/rectangulares) -->
+                                                      <div class="mesa mesa-normal1" style="top: 69.4%; left: 15%;"></div>
+                                                      <div class="mesa mesa-normal2" style="top: 69.4%; left: 31.05%;"></div>
+                                                      <div class="mesa mesa-normal3" style="top: 80.19%; left: 15%;"></div>
+                                                      <div class="mesa mesa-normal4" style="top: 80.19%; left: 31.05%;"></div>
+                                                      <div class="mesa mesa-normal5" style="top: 60.2%; left: 54.5%;"></div>
+                                                      <div class="mesa mesa-normal6" style="top: 60.2%; left: 69%;"></div>
+                                                      <div class="mesa mesa-normal7" style="top: 71.5%; left: 54.5%;"></div>
+                                                      <div class="mesa mesa-normal8" style="top: 71.4%; left: 69%;"></div>
+
+                                                </div>
+                            </div>
+                        </div>
+                        <div class="info-reservas-lateral info-reservas-izq">
+  <h2 class="info-titulo">Zonas y Mesas</h2>
+  <div class="info-bloque">
+    <h3>Zona VIP</h3>
+    <p>Mesas redondas exclusivas para grupos de hasta 4 personas. Ubicadas cerca del escenario, ideales para eventos especiales y mayor privacidad.</p>
+  </div>
+  <div class="info-bloque">
+    <h3>Zona Normal</h3>
+    <p>Mesas cuadradas y rectangulares para 2 a 6 personas. Ambiente familiar y vista directa al escenario. Perfecto para reuniones y comidas casuales.</p>
+  </div>
+</div>
+<div class="info-reservas-lateral info-reservas-der">
+  <div class="info-bloque">
+    <h3>Bar</h3>
+    <p>Zona de bebidas y cocteles. Acceso rápido desde cualquier mesa. Ideal para quienes disfrutan de tragos y aperitivos.</p>
+  </div>
+  <div class="info-bloque">
+    <h3>Escenario</h3>
+    <p>Espacio para shows en vivo y música andina. Las mesas cercanas tienen mejor vista y sonido.</p>
+  </div>
+  <div class="info-bloque">
+    <h3>Cocina</h3>
+    <p>Zona reservada para el personal. Todas las mesas tienen atención directa de nuestro equipo.</p>
+  </div>
+  <div class="info-bloque">
+    <h3>Entrada</h3>
+    <p>Ubicada en la esquina inferior derecha del mapa. Fácil acceso y salida para todos los clientes.</p>
+  </div>
+</div>
+        </section>
+    </div>
+
+    <footer class="footer-elegante">
+      <div class="footer-overlay"></div>
+      <div class="footer-content">
+        <div class="footer-newsletter">
+          <h3 class="footer-newsletter-title">SUSCRÍBETE A NUESTRO BOLETÍN</h3>
+          <p class="footer-newsletter-desc">Sé el primero en recibir novedades, eventos y promociones especiales de Punto Andino.</p>
+          <form class="footer-newsletter-form">
+            <input type="email" placeholder="Tu correo electrónico" class="footer-input" required>
+            <label class="footer-checkbox-label">
+              <input type="checkbox" required>
+              <span>Acepto la Política de Privacidad</span>
+            </label>
+            <button type="submit" class="footer-btn">Suscribirse</button>
+          </form>
+        </div>
+        <div class="footer-links-row">
+          <div class="footer-col">
+            <h4 class="footer-col-title">UBICACIONES</h4>
+            <ul class="footer-list">
+              <li>Centro de la ciudad</li>
+              <li>Barrio Gastronómico</li>
+              <li>Zona Comercial</li>
+              <li>Mirador Andino</li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-col-title">ENLACES RÁPIDOS</h4>
+            <ul class="footer-list">
+              <li><a href="#">Sobre Nosotros</a></li>
+              <li><a href="#">Contacto</a></li>
+              <li><a href="#">Reservas</a></li>
+              <li><a href="#">Novedades</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-col-title">HORARIO DE ATENCIÓN</h4>
+            <ul class="footer-list">
+              <li>Lunes a Sábado: 12:00 a 21:00</li>
+              <li>Domingo: Cerrado</li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-col-title">CONTACTO</h4>
+            <ul class="footer-list">
+              <li>Consultas Generales</li>
+              <li>Teléfono: +123 095 123456</li>
+              <li>Email: hola@puntoandino.com</li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-col-title">SÍGUENOS</h4>
+            <div class="footer-socials">
+              <a href="#" aria-label="Facebook" class="footer-social-link"><span class="footer-icon fb"></span></a>
+              <a href="#" aria-label="Twitter" class="footer-social-link"><span class="footer-icon tw"></span></a>
+              <a href="#" aria-label="Instagram" class="footer-social-link"><span class="footer-icon ig"></span></a>
+            </div>
+            <a href="libro-reclamaciones/index.html" class="footer-claim-btn" aria-label="Libro de Reclamaciones">
+              <span>Libro de Reclamaciones</span>
+            </a>
+            <a href="Login/index.html" class="footer-login-btn" aria-label="Acceso trabajadores y administradores">
+              <span class="footer-login-icon"></span>
+              <span class="footer-login-text">Acceso interno</span>
+            </a>
+          </div>
+        </div>
+        <div class="footer-copy">© 2024 PUNTO ANDINO – GASTRONOMÍA INSPIRADA EN LOS ANDES.</div>
+      </div>
+    </footer>
+</body>
+</html>

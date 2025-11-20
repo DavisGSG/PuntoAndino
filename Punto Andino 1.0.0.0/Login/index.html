@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background-image: url('../images/FONDO_LOGIN_SELECTOR.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center center;
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <!-- Fondo blur eliminado para mostrar la imagen de fondo -->
+    <div class="login-container">
+    <a href="../inicio.html" class="volver">← Volver</a>
+        <h1 class="login-title">Iniciar Sesión</h1>
+        <div class="roles">
+            <div class="role-card trabajador">
+                <div class="icon">
+                    <!-- Silueta de trabajador (maletín) -->
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="12" y="18" width="24" height="16" rx="4" fill="currentColor"/>
+                        <rect x="18" y="12" width="12" height="6" rx="2" fill="currentColor"/>
+                    </svg>
+                </div>
+                <span>Trabajador</span>
+            </div>
+            <div class="role-card administrador">
+                <div class="icon">
+                    <!-- Silueta de administrador (corona) -->
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 32L12 18L24 28L36 18L40 32" stroke="currentColor" stroke-width="3" fill="none"/>
+                        <rect x="12" y="34" width="24" height="6" rx="3" fill="currentColor"/>
+                    </svg>
+                </div>
+                <span>Administrador</span>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
